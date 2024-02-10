@@ -24,9 +24,9 @@ public class Domino {
         return "["+dominoLeftValue+" | "+dominoRightValue+"]";
     }
 
-    public List<Domino> getAllDominos(){
+    public Deque<Domino> getAllDominos(){
 
-        List<Domino> tempList = new LinkedList<>();
+        Deque<Domino> tempList = new LinkedList<>();
 
         while(!(dotsOnDominoLeft >= 7 && dotsOnDominoRight >= 7)){
             for(dotsOnDominoLeft = 0 ;dotsOnDominoLeft <= dotsOnDominoRight; dotsOnDominoLeft++){
@@ -41,7 +41,7 @@ public class Domino {
             dotsOnDominoLeft++;
             dotsOnDominoRight++;
         }
-        Collections.shuffle(tempList);
+        Collections.shuffle((List<Domino>) tempList);
         return tempList;
     }
 

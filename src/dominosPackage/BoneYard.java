@@ -5,7 +5,7 @@ import java.util.*;
 
 public class BoneYard {
 
-    public List<Domino> totalNumOfDominos = new Domino().getAllDominos();
+    public static Deque<Domino> totalNumOfDominos = new Domino().getAllDominos();
 
-    public ArrayList<Domino> boneYardTray = new ArrayList<>();
+    public static ArrayList<Domino> boneYardTray = new ArrayList<>();
 }
