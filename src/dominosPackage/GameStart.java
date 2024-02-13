@@ -5,6 +5,7 @@ import java.util.Scanner;
 public class GameStart {
 
     //private static BoneYard boneYard = new BoneYard();
+    private static PlayingBoard playingBoard = new PlayingBoard();
 
     static Boolean computerMadeMove = false;
     static int currentBoneYardCount = 14;
