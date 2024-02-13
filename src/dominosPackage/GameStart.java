@@ -56,9 +56,22 @@ public class GameStart {
                 System.out.println("[Q] Quit");
                 String playerChoice = input.nextLine();
                 
-                //Based on Players letter choice, got to playersChoiceMethod
-                //to determine what will happen
+                //Based on Players letter choice, go to playersChoiceMethod
+                //to determine how the game will respond
                 playerChoiceMethod(playerChoice);
+
+                //Return from playerChoiceMethod we will change the
+                //human players turn to equal false
+                humanPlayerTurn = false;
+            }
+            else{
+                System.out.println("\nComputer Players Turn");
+
+                //Check if Computer Player has any possible move.
+                //This happens by matching a played domino from the human player or having a 0 (which is wild)
+                //If the computer player does not have any move, then go into this if statement
+
+
             }
         }
 
