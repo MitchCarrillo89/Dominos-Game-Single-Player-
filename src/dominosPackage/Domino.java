@@ -21,7 +21,7 @@ public class Domino {
     //Give the feeling that the player is looking at a domino
     @Override
     public String toString(){
-        return "["+dominoLeftValue+" | "+dominoRightValue+"]";
+        return "["+dominoLeftValue+" "+dominoRightValue+"]";
     }
 
     public Deque<Domino> getAllDominos(){

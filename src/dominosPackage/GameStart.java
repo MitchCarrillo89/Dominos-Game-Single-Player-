@@ -133,7 +133,8 @@ public class GameStart {
                     int number;
 
                     printHumanTrayOfDoms();
-                    System.out.println("Choose Index from you tray:");
+                    System.out.println("Choose any Domino from your tray:");
+                    System.out.println("Select any number from 1 to 7");
 
                     input = new Scanner(System.in);
                     playerChoice = input.nextLine();
@@ -206,6 +207,7 @@ public class GameStart {
                     System.out.println("[P] Play Domino");
                     System.out.println("[D] Draw from Boneyard");
                     System.out.println("[Q] Quit");
+                    inputMethod();
                 }
             }
         }catch (NumberFormatException e){
@@ -259,15 +261,15 @@ public class GameStart {
         String playerChoice = input.nextLine();
 
         if(playerChoice.equals("l")){
-            System.out.println("Player chose to go "+playerChoice);
+            System.out.println("Player selected Left Side");
             return "l";
         }
         else if(playerChoice.equals("r")){
-            System.out.println("Player chose to go "+playerChoice);
+            System.out.println("Player selected Right Side");
             return "r";
         }
         else{
-            System.out.println("Please choose a valid option");
+            System.out.println("Please select a Correct Character");
             getLeftOrRightSide();
         }
         return playerChoice;
