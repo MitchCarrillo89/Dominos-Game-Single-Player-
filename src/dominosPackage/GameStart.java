@@ -45,7 +45,7 @@ public class GameStart {
         System.out.println("\nPrepare for Domino's");
 
         //While the BoneYard tray is not Empty then we continue game play.
-        while(!(BoneYard.boneYardTray.isEmpty())){
+        while(!(BoneYard.boneYardTray.isEmpty()) && !(Player.humanTray.isEmpty()) && !(Player.computerTray.isEmpty())){
 
             if(humanPlayerTurn){
 
@@ -200,7 +200,7 @@ public class GameStart {
                             }
                             else{
 
-                                PlayingBoard.visualPlayingBoard.addLast(Player.humanTray.get(Integer.parseInt(playerChoice)));
+                                PlayingBoard.visualPlayingBoard.addFirst(Player.humanTray.get(Integer.parseInt(playerChoice)));
                                 Player.humanTray.remove(dominoChosenByPlayer);
                                 System.out.println(playingBoard);
                             }
@@ -233,7 +233,7 @@ public class GameStart {
                 case "d" -> {
                     System.out.println("Drawing from Boneyard");
                     currentBoneYardCount--;
-                    System.out.println(currentBoneYardCount + "domino's in the Boneyard");
+                    System.out.println(currentBoneYardCount + " domino's in the Boneyard");
 
                     System.out.println("Current Playing Board: ");
                     PlayingBoard.printPlayingBoardAsDominoes();

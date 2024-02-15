@@ -95,7 +95,9 @@ public class PlayingBoard {
         // or if the right side of the provided domino is 0 (which means it can match any value),
         // or if the value of the left side of the first domino on the board is 0.
         // If any of these conditions are true, rotating the domino to the left is a valid move.
-        if(valueOfDominoOnLeftSide == isValidDomino.getDominoRightValue() || isValidDomino.getDominoRightValue() == 0 ||
+        if(valueOfDominoOnLeftSide == isValidDomino.getDominoRightValue() ||
+                //valueOfDominoOnLeftSide == isValidDomino.getDominoLeftValue() ||
+                isValidDomino.getDominoRightValue() == 0 ||
                 valueOfDominoOnLeftSide == 0){
             return true;
         } else {
@@ -128,7 +130,13 @@ public class PlayingBoard {
         // If any of these conditions are true, placing the domino on the board is a valid move.
         if (valueOfDominoOnLeftSide == isValidDomino.getDominoRightValue() ||
                 valueOfDominoOnLeftSide == isValidDomino.getDominoLeftValue() ||
-                valueOfDominoOnRightSide == 0 || isValidDomino.getDominoLeftValue() == 0) {
+                valueOfDominoOnLeftSide == 0 ||
+                isValidDomino.getDominoRightValue() == 0) {
+            return true;
+        } else if(valueOfDominoOnRightSide == isValidDomino.getDominoLeftValue() ||
+                valueOfDominoOnRightSide == isValidDomino.getDominoRightValue() ||
+                valueOfDominoOnRightSide == 0 ||
+                isValidDomino.getDominoLeftValue() == 0){
             return true;
         } else {
             // If none of the above conditions are true, placing the domino on the board is not a valid move.
