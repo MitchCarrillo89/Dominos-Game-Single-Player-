@@ -121,6 +121,25 @@ public class GameStart {
         }
         System.out.println("Boneyard is now empty and the game is over");
 
+        //humanPlayerTrayTotal = totalScoreForAPlayer();
+
+        //compPlayerTrayTotal = totalScoreForComputer();
+
+        //System.out.println("Human player has a total of "+ humanPlayerTrayTotal);
+
+        //System.out.println("Computer player has a total of "+ compPlayerTrayTotal);
+
+        //Determine the winner
+        /*
+        if(isTrayEmpty(humanPlayer)){
+            System.out.println("You win!!!!");
+        } else if(isTrayEmpty(computerPlayer)){
+            System.out.println("Computer wins!!!");
+        } else {
+            System.out.println("Game ended in a Draw!");
+        }
+         */
+
 
     }
 
