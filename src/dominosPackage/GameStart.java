@@ -12,6 +12,8 @@ public class GameStart {
     static Boolean computerMadeMove = false;
     static int currentBoneYardCount = 14;
 
+    static boolean firstDominoRotation = true;
+
     public static void main(String[] args){
 
         //Is it the human players turn?
@@ -134,13 +136,17 @@ public class GameStart {
 
                     printHumanTrayOfDoms();
                     System.out.println("Choose any Domino from your tray:");
-                    System.out.println("Select any number from 1 to 7");
+
+                    if(firstDominoRotation) {
+                        System.out.println("Select any number from 0 to 6");
+                        firstDominoRotation = false;
+                    }
 
                     input = new Scanner(System.in);
                     playerChoice = input.nextLine();
 
                     number = Integer.parseInt((playerChoice));
-                    System.out.println("The number chose for index is "+ number);
+                    System.out.println("Player selected domino #"+ number);
 
                     if(!(playingBoard.getCheckIfHumanPlayerHasAnyValidMove(humanPlayer))){
                         System.out.println("Human player does not have a valid move, drew from Boneyard");
@@ -148,7 +154,9 @@ public class GameStart {
                         Player.humanTray.add(BoneYard.boneYardTray.remove(0));
                         System.out.println(Player.humanTray);
 
+                        firstDominoRotation = false;
                         inputMethod();
+
                     }
 
                     String sideChoice = getLeftOrRightSide();
@@ -166,12 +174,35 @@ public class GameStart {
 
                             getRotateDomino(dominoChosenByPlayer);
 
-                            if(!(playingBoard.getCheckIfRightRotateDominoIsValid(dominoChosenByPlayer))){
+                            if(!(playingBoard.getCheckIfLeftRotateDominoIsValid(dominoChosenByPlayer))){
                                 printNotValidMove();
                                 playerChoice = input.nextLine();
                                 playerChoiceMethod(playerChoice);
                             }
                             else{
+
+                                PlayingBoard.visualPlayingBoard.addLast(Player.humanTray.get(Integer.parseInt(playerChoice)));
+                                Player.humanTray.remove(dominoChosenByPlayer);
+                                System.out.println(playingBoard);
+                            }
+                        }
+                    } else if(sideChoice.equals("r")){
+                        Domino dominoChosenByPlayer = Player.humanTray.get(Integer.parseInt(playerChoice));
+
+                        if(!playingBoard.getCheckForValidMove(dominoChosenByPlayer)){
+                            printNotValidMove();
+                            playerChoice = input.nextLine();
+                            playerChoiceMethod(playerChoice);
+                            System.out.println("Current playing board "+ PlayingBoard.visualPlayingBoard);
+                        } else{
+
+                            getRotateDomino(dominoChosenByPlayer);
+
+                            if(!(playingBoard.getCheckIfRightRotateDominoIsValid(dominoChosenByPlayer))){
+                                printNotValidMove();
+                                playerChoice = input.nextLine();
+                                playerChoiceMethod(playerChoice);
+                            } else{
 
                                 PlayingBoard.visualPlayingBoard.addLast(Player.humanTray.get(Integer.parseInt(playerChoice)));
                                 Player.humanTray.remove(dominoChosenByPlayer);
@@ -255,25 +286,30 @@ public class GameStart {
         playerChoiceMethod(playerChoice);
     }
 
-    private static String getLeftOrRightSide(){
+    private static String getLeftOrRightSide() {
         Scanner input = new Scanner(System.in);
-        System.out.println("Left or Right Side? (L or R)");
+        System.out.println("Left or Right side of Domino? L or R");
         String playerChoice = input.nextLine();
 
         if(playerChoice.equals("l")){
-            System.out.println("Player selected Left Side");
+            System.out.println("You chose left side");
             return "l";
         }
         else if(playerChoice.equals("r")){
-            System.out.println("Player selected Right Side");
+            System.out.println("You chose Right side");
             return "r";
         }
         else{
-            System.out.println("Please select a Correct Character");
+            System.out.println("Choose a Valid Option\n");
             getLeftOrRightSide();
         }
         return playerChoice;
+
     }
+
+
+
+
 
     public static void printHumanTrayOfDoms(){
         for(int i = 0; i < Player.humanTray.size(); i++){
