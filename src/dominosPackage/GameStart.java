@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class GameStart {
 
     //private static BoneYard boneYard = new BoneYard();
-    private static PlayingBoard playingBoard = new PlayingBoard();
+    private static final PlayingBoard playingBoard = new PlayingBoard();
     static Player computerPlayer = new Player();
     static Player humanPlayer = new Player();
 
@@ -45,7 +45,7 @@ public class GameStart {
         System.out.println("\nPrepare for Domino's");
 
         //While the BoneYard tray is not Empty then we continue game play.
-        while(!(BoneYard.boneYardTray.isEmpty()) && !(Player.humanTray.isEmpty()) && !(Player.computerTray.isEmpty())){
+        while(!(BoneYard.boneYardTray.isEmpty()) && (!(Player.humanTray.isEmpty()) || !(Player.computerTray.isEmpty()))){
 
             if(humanPlayerTurn){
 
@@ -116,31 +116,49 @@ public class GameStart {
                 }
                 computerMadeMove = false;
                 humanPlayerTurn = true;
-
+                if(Player.humanTray.isEmpty()){
+                    System.out.println("Human Player has an empty tray and wins the game!");
+                    break;
+                }
+                if(Player.computerTray.isEmpty()){
+                    System.out.println("Computer Player has an empty tray and wins the game!");
+                    break;
+                }
             }
         }
+
+        humanPlayerTrayTotal = totalScoreForHumanPlayer();
+        compPlayerTrayTotal = totalScoreForComputerPlayer();
+
+
         System.out.println("Boneyard is now empty and the game is over");
+        System.out.println("Human player has a total of "+ humanPlayerTrayTotal);
+        System.out.println("Computer player has a total of "+ compPlayerTrayTotal);
 
-        //humanPlayerTrayTotal = totalScoreForAPlayer();
-
-        //compPlayerTrayTotal = totalScoreForComputer();
-
-        //System.out.println("Human player has a total of "+ humanPlayerTrayTotal);
-
-        //System.out.println("Computer player has a total of "+ compPlayerTrayTotal);
-
-        //Determine the winner
-        /*
-        if(isTrayEmpty(humanPlayer)){
-            System.out.println("You win!!!!");
-        } else if(isTrayEmpty(computerPlayer)){
-            System.out.println("Computer wins!!!");
-        } else {
-            System.out.println("Game ended in a Draw!");
+        if(humanPlayerTrayTotal < compPlayerTrayTotal){
+            System.out.println("Human Player wins the game!");
         }
-         */
+        else if(compPlayerTrayTotal < humanPlayerTrayTotal){
+            System.out.println("Computer Player wins the game!");
+        }
+    }
 
+    public static int totalScoreForHumanPlayer(){
+        int sum = 0;
+        for(int i = 0; i < Player.humanTray.size(); i++){
+            Domino addDomino = Player.humanTray.get(i);
+            sum += addDomino.getDominoLeftValue() + addDomino.getDominoRightValue();
+        }
+        return sum;
+    }
 
+    public static int totalScoreForComputerPlayer(){
+        int sum = 0;
+        for(int i = 0; i < Player.computerTray.size(); i++){
+            Domino addDomino = Player.computerTray.get(i);
+            sum += addDomino.getDominoLeftValue() + addDomino.getDominoRightValue();
+        }
+        return sum;
     }
 
 
@@ -323,7 +341,6 @@ public class GameStart {
             getLeftOrRightSide();
         }
         return playerChoice;
-
     }
 
 
@@ -360,7 +377,6 @@ public class GameStart {
                     PlayingBoard.visualPlayingBoard.addFirst(compDomino);
                     Player.computerTray.remove(i);
                     computerMadeMove = true;
-
                     break;
                 }
                 computerMadeMove = false;
