@@ -117,11 +117,11 @@ public class GameStart {
                 computerMadeMove = false;
                 humanPlayerTurn = true;
                 if(Player.humanTray.isEmpty()){
-                    System.out.println("Human Player has an empty tray and wins the game!");
+                    System.out.println("Human Player has an empty tray");
                     break;
                 }
                 if(Player.computerTray.isEmpty()){
-                    System.out.println("Computer Player has an empty tray and wins the game!");
+                    System.out.println("Computer Player has an empty tray");
                     break;
                 }
             }
@@ -131,9 +131,12 @@ public class GameStart {
         compPlayerTrayTotal = totalScoreForComputerPlayer();
 
 
-        System.out.println("Boneyard is now empty and the game is over");
-        System.out.println("Human player has a total of "+ humanPlayerTrayTotal);
-        System.out.println("Computer player has a total of "+ compPlayerTrayTotal);
+        if(BoneYard.boneYardTray.isEmpty()) {
+            System.out.println("Boneyard is now empty and the game is over");
+        }
+
+        System.out.println("Human player total of Dominos: "+ humanPlayerTrayTotal);
+        System.out.println("Computer player total of Dominos:  "+ compPlayerTrayTotal);
 
         if(humanPlayerTrayTotal < compPlayerTrayTotal){
             System.out.println("Human Player wins the game!");
